@@ -24,6 +24,11 @@ type: suse-edge
 
 deployment_target: baremetal
 
+# lever defines this lab's network, disks and VMs; Ansible still prepares the host and
+# builds the images. For deployment_target: instruqt set provisioner: ansible (lever is
+# refused there), or to go back to the previous path on any target.
+provisioner: lever
+
 network:
   mode: nat
   rancher_ip: "192.168.122.9"
@@ -75,6 +80,7 @@ credentials:
   # ??placeholders resolved from ~/.rodeo/secrets.yaml at load time.
   # Run: rodeo init --profile suse-edge  to generate the secrets file.
   rancher_admin_password: "??rancher_admin_password"
+  gitea_admin_password: "??gitea_admin_password"
   rancher_vm_password: "??rancher_vm_password"
 
 elemental:
